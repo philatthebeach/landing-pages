@@ -4,67 +4,96 @@
     <meta charset="UTF-8">
     <title>Course Redirect</title>
 
-    <script>
-        const links = {
-
-            // QR 1
-            "QR01": "https://www.google.com",
-
-            // QR 2
-            "QR02": "https://placeholder-url-02.com",
-
-            // QR 3
-            "QR03": "https://placeholder-url-03.com",
-
-            // QR 4
-            "QR04": "https://placeholder-url-04.com",
-
-            // QR 5
-            "QR05": "https://placeholder-url-05.com",
-
-            // QR 6
-            "QR06": "https://placeholder-url-06.com",
-
-            // QR 7
-            "QR07": "https://placeholder-url-07.com",
-
-            // QR 8
-            "QR08": "https://placeholder-url-08.com",
-
-            // QR 9
-            "QR09": "https://placeholder-url-09.com",
-
-            // QR 10
-            "QR10": "https://placeholder-url-10.com",
-
-            // QR 11
-            "QR11": "https://placeholder-url-11.com",
-
-            // QR 12
-            "QR12": "https://placeholder-url-12.com"
-        };
-
-        const course =
-            new URLSearchParams(window.location.search).get("c");
-
-        if (course && links[course]) {
-            window.location.replace(links[course]);
-        }
-    </script>
-
     <style>
         body {
             font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
             text-align: center;
-            margin-top: 80px;
+            line-height: 1.5;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .error {
+            color: #b00020;
+        }
+
+        .info {
+            color: #555;
         }
     </style>
+
+    <script>
+        const links = {
+
+            "QR01": "https://your-moodle-link-01.com",
+            "QR02": "https://your-moodle-link-02.com",
+            "QR03": "https://your-moodle-link-03.com",
+            "QR04": "https://your-moodle-link-04.com",
+            "QR05": "https://your-moodle-link-05.com",
+            "QR06": "https://your-moodle-link-06.com",
+            "QR07": "https://your-moodle-link-07.com",
+            "QR08": "https://your-moodle-link-08.com",
+            "QR09": "https://your-moodle-link-09.com",
+            "QR10": "https://your-moodle-link-10.com",
+            "QR11": "https://your-moodle-link-11.com",
+            "QR12": "https://your-moodle-link-12.com"
+
+        };
+
+        const qrCode =
+            new URLSearchParams(window.location.search).get("c");
+
+        window.onload = function () {
+
+            if (qrCode && links[qrCode]) {
+
+                window.location.replace(links[qrCode]);
+
+            } else {
+
+                document.body.innerHTML = `
+                    <h1 class="error">QR Code Not Configured</h1>
+
+                    <p>
+                        The QR code you scanned is not currently linked
+                        to a destination.
+                    </p>
+
+                    <p>
+                        Please contact Phil Plunkett if you believe this
+                        is an error.
+                    </p>
+
+                    <hr>
+
+                    <p class="info">
+                        QR Parameter Received:
+                        <strong>${qrCode || "None"}</strong>
+                    </p>
+                `;
+            }
+        };
+    </script>
 </head>
+
 <body>
 
     <h1>Redirecting...</h1>
 
-    <p>If you are not redirected automatically, please contact your lecturer.</p>
+    <p>
+        Please wait while you are redirected to your course.
+    </p>
+
+    <noscript>
+        <p>
+            JavaScript must be enabled for automatic redirection.
+        </p>
+    </noscript>
 
 </body>
 </html>
